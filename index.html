@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DAVID TI-2100B Transport Incubator – Interactive 3D Simulator</title>
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="explore">
+<header id="topbar">
+  <div class="brand"><div class="logo" title="Logo placeholder – replace with official DAVID logo">DAVID</div>
+    <div class="ttl"><b>TI-2100B Transport Incubator</b><small>Interactive 3D product simulator · Ningbo David Medical Device Co., Ltd.</small></div></div>
+  <div class="status" id="status"></div>
+  <div class="modes">
+    <button data-act="mode-explore" id="btnExplore" class="seg on">Product Exploration</button>
+    <button data-act="mode-tour" id="btnTour" class="seg">▶ Customer Demonstration</button>
+  </div>
+  <div class="tools">
+    <button data-act="reset-view" title="Reset camera (Esc)">⟲ Reset view</button>
+    <button data-act="fullscreen" title="Full-screen presentation">⛶ Full screen</button>
+    <button data-act="toggle-left" class="only-narrow">☰ Parts</button>
+    <button data-act="toggle-right" class="only-narrow">ⓘ Info</button>
+  </div>
+</header>
+
+<main id="main">
+  <aside id="left" class="panel"><h3>Components</h3><div id="tree"></div>
+    <div class="legend"><span class="badge std">STANDARD</span><span class="badge opt">OPTIONAL</span><span class="tag ref">ref</span><span class="tag inferred">inferred</span><span class="tag placeholder">placeholder</span></div>
+  </aside>
+
+  <section id="viewport">
+    <canvas id="scene"></canvas>
+    <div id="hotspots"></div>
+    <div id="alarmbar" class="hidden"></div>
+    <div id="explode">
+      <button id="exBtn" title="Separate the main assemblies (key: X)">⇱ Exploded view</button>
+      <div id="exPanel" class="hidden"><label>Separation <input type="range" id="exSlider" min="0" max="100" value="0"></label>
+        <label class="chk"><input type="checkbox" id="exGuides" checked> Guide lines</label>
+        <div id="exlist"></div>
+        <small>Click an assembly to select and focus it. Assembly grouping is a model representation; internal layout of the housing is not documented by the manufacturer and is shown as placeholder.</small></div>
+    </div>
+    <div id="simtag">SIMULATION · DEMONSTRATION VALUES ONLY</div>
+    <div id="toast" class="hidden"></div>
+    <div id="navpad">
+      <div class="grp"><button data-hold="Q" title="Q – tilt camera up">Q</button><button data-hold="ArrowUp" title="Up arrow – move camera up">▲</button><button data-hold="E" title="E – tilt camera down">E</button>
+        <button data-hold="ArrowLeft" title="Left arrow – rotate incubator left">◀</button><button data-act="reset-view" title="Esc – reset">●</button><button data-hold="ArrowRight" title="Right arrow – rotate incubator right">▶</button>
+        <button data-hold="A" title="A – move left">A</button><button data-hold="ArrowDown" title="Down arrow – move camera down">▼</button><button data-hold="D" title="D – move right">D</button></div>
+      <div class="grp col"><button data-hold="W" title="W – move forward / zoom in">W＋</button><button data-hold="S" title="S – move backward / zoom out">S－</button></div>
+    </div>
+    <div id="viewhelp">Drag: orbit · Right-drag/Shift+drag: pan · Wheel: zoom · Click: identify · Double-click: focus</div>
+  </section>
+
+  <aside id="right" class="panel">
+    <div class="tabs"><button data-tab="tour" class="tab only-tour">Tour</button><button data-tab="info" class="tab on">Info</button><button data-tab="sim" class="tab">Simulate</button><button data-tab="config" class="tab">Configuration</button></div>
+    <div id="tab-tour" class="tabpane"></div>
+    <div id="tab-info" class="tabpane on"><div id="infoHead"></div><canvas id="mini" title="Close-up 3D view of the selected component (auto-rotating)"></canvas><div id="infoBody"></div></div>
+    <div id="tab-sim" class="tabpane"></div>
+    <div id="tab-config" class="tabpane"></div>
+  </aside>
+</main>
+
+<footer id="bottom">
+  <div class="keys"><kbd>↑</kbd><kbd>↓</kbd> camera up/down <kbd>←</kbd><kbd>→</kbd> rotate incubator <kbd>W</kbd><kbd>S</kbd> forward/back <kbd>A</kbd><kbd>D</kbd> left/right <kbd>Q</kbd><kbd>E</kbd> tilt <kbd>Esc</kbd> reset</div>
+  <div class="views" id="views"></div>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
